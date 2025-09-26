@@ -1,0 +1,485 @@
+/* Variáveis de Cores (para fácil manutenção) */
+:root {
+    --bg-dark: #000000;
+    --bg-light-dark: #101010; /* Fundo principal */
+    --bg-card: #0d0d0d; /* Fundo dos widgets e cards */
+    --color-text-primary: #f9f9f9; /* Texto branco */
+    --color-text-secondary: #8b8b8b; /* Texto cinza secundário */
+    --color-blue: #1d9bf0; /* Azul principal do X */
+    --color-hover: #16181b; /* Cor de hover em items */
+    --border-color: #2f3336; /* Cor das bordas e divisores */
+}
+
+/* Reset básico e tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif; /* Use uma fonte sans-serif limpa */
+    background-color: var(--bg-dark);
+    color: var(--color-text-primary);
+    overflow-y: scroll; /* Garante scrollbar globalmente */
+}
+
+/* Layout Principal de 3 Colunas com CSS Grid */
+.container {
+    display: grid;
+    /* Define as 3 colunas. Ajuste as larguras conforme a fidelidade desejada */
+    /* Exemplo: Nav (250px), Main (600px), Aside (350px) */
+    grid-template-columns: minmax(200px, 250px) minmax(500px, 600px) minmax(300px, 350px);
+    justify-content: center; /* Centraliza o grid na tela */
+    min-height: 100vh;
+}
+
+/* ============================================== */
+/* COLUNA DA ESQUERDA (NAVEGAÇÃO) */
+/* ============================================== */
+.sidebar-left {
+    padding-right: 30px; /* Espaço para o centro */
+    padding-top: 5px;
+    position: sticky; /* Fixo enquanto a main rola */
+    top: 0;
+    height: 100vh; /* Ocupa a altura total da viewport */
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empurra o item de usuário para baixo */
+}
+
+.nav-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 9999px; /* Borda arredondada */
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: background-color 0.2s;
+    width: fit-content; /* Permite hover circular */
+}
+
+.nav-item i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    width: 25px; /* Para alinhar os textos */
+}
+
+.nav-item:hover {
+    background-color: var(--color-hover);
+}
+
+.nav-item.twitter-logo {
+    margin-left: 10px;
+    margin-bottom: 10px;
+    font-size: 2rem;
+    color: var(--color-text-primary);
+}
+
+.post-button-mobile {
+    background-color: var(--color-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 15px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.post-button-mobile:hover {
+    opacity: 0.9;
+}
+
+/* Usuário no rodapé da navegação */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 9999px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.user-info:hover {
+    background-color: var(--color-hover);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-blue); /* Cor de placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.user-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.user-handle {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.user-options {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+
+/* ============================================== */
+/* COLUNA CENTRAL (FEED) */
+/* ============================================== */
+.main-feed {
+    border-right: 1px solid var(--border-color);
+    background-color: var(--bg-light-dark);
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-light-dark); /* Fundo para simular a transparência */
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 15px 0;
+    z-index: 10;
+}
+
+.main-header h2 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-button {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    padding: 15px 0;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.tab-button.active {
+    color: var(--color-text-primary);
+}
+
+.tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--color-blue);
+    border-radius: 2px;
+}
+
+/* Estrutura do Post/Tweet */
+.tweet-card {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+
+.tweet-card:hover {
+    background-color: var(--color-hover);
+}
+
+.tweet-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.tweet-user {
+    flex-grow: 1;
+}
+
+.tweet-user .user-name {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.tweet-user .user-handle, .time-ago {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.tweet-text {
+    line-height: 1.4;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.show-original {
+    color: var(--color-blue);
+    cursor: pointer;
+}
+
+.show-more {
+    color: var(--color-blue);
+    text-decoration: none;
+}
+
+/* Grid de Imagens (Requer ajuste fino para ser 100% igual) */
+.tweet-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto); /* 3 linhas para 5 imagens */
+    gap: 8px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden; /* Corta as bordas para o arredondamento */
+}
+
+.tweet-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem preencha a área */
+}
+
+/* Ajustes específicos para a disposição 2x3 */
+.tweet-image-grid img:nth-child(1) {
+    grid-column: 1 / 3; /* Imagem 1 na largura total */
+    max-height: 300px;
+}
+.tweet-image-grid img:nth-child(2),
+.tweet-image-grid img:nth-child(3) {
+    max-height: 150px;
+}
+.tweet-image-grid img:nth-child(4),
+.tweet-image-grid img:nth-child(5) {
+    max-height: 150px;
+}
+
+/* Ações (Comentário, Retweet, Like, View) */
+.tweet-actions {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.action i {
+    margin-right: 5px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.action:hover i {
+    background-color: rgba(29, 155, 240, 0.1);
+    color: var(--color-blue); /* Cor de hover azul */
+}
+
+.action:hover {
+    color: var(--color-blue);
+}
+
+
+/* ============================================== */
+/* COLUNA DA DIREITA (WIDGETS) */
+/* ============================================== */
+.sidebar-right {
+    padding-top: 5px;
+    padding-left: 30px; /* Espaço para o centro */
+    padding-right: 10px;
+}
+
+/* Search Bar (Fixo no topo) */
+.search-bar {
+    position: sticky;
+    top: 0;
+    padding: 10px 0;
+    background-color: var(--bg-dark); /* Garante que cubra o conteúdo ao rolar */
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.search-bar i {
+    position: absolute;
+    margin-left: 15px;
+    color: var(--color-text-secondary);
+}
+
+.search-bar input {
+    width: 100%;
+    background-color: var(--border-color); /* Cor de fundo do campo */
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 12px 12px 45px; /* Padding ajustado para o ícone */
+    color: var(--color-text-primary);
+    font-size: 1rem;
+}
+
+.search-bar input:focus {
+    outline: 1px solid var(--color-blue);
+    background-color: var(--bg-dark); /* Fundo preto ao focar */
+}
+
+/* Estilo geral para Widgets */
+.widget {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+.widget h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.premium-widget p {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.blue-button {
+    background-color: var(--color-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 8px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.blue-button:hover {
+    opacity: 0.9;
+}
+
+/* News and Trends Items */
+.news-item, .trend-item {
+    padding: 10px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.news-item:hover, .trend-item:hover {
+    background-color: var(--color-hover);
+}
+
+.news-title {
+    font-weight: bold;
+    line-height: 1.3;
+    font-size: 0.95rem;
+}
+
+.news-meta, .trend-category, .trend-posts {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.trend-category {
+    display: block;
+}
+
+.trend-name {
+    font-weight: bold;
+    display: block;
+    margin: 2px 0;
+}
+
+.show-more-link {
+    color: var(--color-blue);
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Opcional: Ocultar textos na navegação em telas estreitas */
+@media (max-width: 1200px) {
+    .sidebar-left span {
+        display: none; /* Oculta o texto */
+    }
+    .sidebar-left .nav-item {
+        justify-content: center;
+        width: 55px; /* Largura para ícones */
+        padding: 10px;
+    }
+    .sidebar-left {
+        grid-template-columns: 80px 1fr 350px;
+        padding-right: 15px;
+        
+    }
+    .sidebar-left .nav-item i {
+        margin-right: 0;
+    }
+    .post-button-mobile {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 0; /* Oculta o texto 'Post' */
+        position: relative;
+    }
+    .post-button-mobile::after {
+        content: 'X'; /* Ícone de Post no X */
+        font-size: 1.5rem;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .user-info {
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+    }
+    .user-details, .user-options {
+        display: none;
+    }
+}
